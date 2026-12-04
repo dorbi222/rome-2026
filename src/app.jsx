@@ -388,9 +388,34 @@ function Options({ opts }) {
   );
 }
 
+/* ---------- rain ---------- */
+function RainCard({ r }) {
+  return (
+    <div className="pop mt-3 rounded-2xl border border-[#5B7FA6]/40 bg-gradient-to-b from-[#5B7FA6]/15 to-[#5B7FA6]/5 p-3 dark:from-[#5B7FA6]/25 dark:to-[#5B7FA6]/10">
+      <div className="flex items-center gap-1.5 text-[12px] font-bold text-[#3F6489] dark:text-[#A9C5E3]">🌧️ חלופה מקורה{r.title && <> · <Rich text={/^[A-Za-z]/.test(r.title) ? `{${r.title}}` : r.title} /></>}</div>
+      <p className="mt-1 text-[14px] leading-relaxed text-espresso/85 dark:text-cream/85"><Rich text={r.text} /></p>
+      {(r.maps || r.links) && <div className="mt-2.5 flex flex-wrap gap-2">
+        {r.maps && <MapsBtn q={r.maps} label="קח אותי לשם" small />}
+        {r.links?.map((l) => <MapsBtn key={l.q} q={l.q} label={l.label} small />)}
+      </div>}
+    </div>
+  );
+}
+function RainToggle() {
+  const { rain, setRain } = useApp();
+  return (
+    <button onClick={() => setRain(!rain)} className={'press flex shrink-0 items-center gap-2 rounded-full border px-3 py-1.5 text-[13px] font-bold transition-colors ' + (rain
+      ? 'border-[#5B7FA6] bg-[#5B7FA6] text-white'
+      : 'border-wine/15 text-espresso/70 dark:border-white/15 dark:text-cream/70')} aria-pressed={rain}>
+      <span className={'relative h-4 w-7 rounded-full transition-colors ' + (rain ? 'bg-white/40' : 'bg-black/15 dark:bg-white/20')}><span className={'absolute top-0.5 h-3 w-3 rounded-full bg-white shadow transition-all ' + (rain ? 'right-0.5' : 'right-[14px]')} /></span>
+      מצב גשם 🌧️
+    </button>
+  );
+}
+
 /* ---------- stop card ---------- */
 function Stop({ s, i, state }) {
-  const { choices } = useApp();
+  const { choices, rain } = useApp();
   const cat = CATS[s.cat] || CATS.attraction;
   const chosenName = s.options && choices[s.options.key] != null ? s.options.items[choices[s.options.key]]?.name : null;
   return (
@@ -408,8 +433,9 @@ function Stop({ s, i, state }) {
         </div>
         <h3 className="mt-2.5 font-serif text-[21px] font-bold leading-snug text-espresso dark:text-cream">{s.title}</h3>
         {s.en && <p className="font-latin text-[14px] italic text-wine/80 dark:text-gold/80"><L>{s.en}</L></p>}
-        <div className="mt-2.5 flex flex-wrap gap-1.5"><CatChip cat={s.cat} /><Rating rating={s.rating} reviews={s.reviews} />{s.fixed && <FixedChip />}</div>
+        <div className="mt-2.5 flex flex-wrap gap-1.5"><CatChip cat={s.cat} /><Rating rating={s.rating} reviews={s.reviews} />{s.tira && <span className="inline-flex items-center gap-1 rounded-full bg-wine/[.08] px-2.5 py-1 text-[12px] font-bold text-wine dark:bg-gold/15 dark:text-gold-light">🍰 טירמיסו <L>#{s.tira}</L></span>}</div>
         {chosenName && <p className="pop mt-2.5 rounded-2xl bg-wine/[.07] px-3 py-2 text-[13px] font-semibold text-wine dark:bg-gold/10 dark:text-gold-light">❤️ בחרנו: <L>{chosenName}</L></p>}
+        {rain && s.rain && <RainCard r={s.rain} />}
         {s.desc && <Section icon="✨" label="מה עושים">{s.desc}</Section>}
         {s.eat && <Section icon="🍽️" label="מה אוכלים פה?">{s.eat}</Section>}
         {s.note && <p className="mt-3 rounded-2xl bg-gold/10 px-3 py-2 text-[13px] leading-relaxed text-espresso/80 dark:text-cream/80">💡 <Rich text={s.note} /></p>}
@@ -441,7 +467,7 @@ function Stop({ s, i, state }) {
 
 /* ---------- timeline ---------- */
 function Timeline({ day, setDay }) {
-  const { now } = useApp();
+  const { now, rain } = useApp();
   const tabs = useRef(null);
   const di = tripDayIndex(now);
   const r = romeNow(now); const mins = r.getUTCHours() * 60 + r.getUTCMinutes();
@@ -479,6 +505,11 @@ function Timeline({ day, setDay }) {
           </div>
           {D.birthday && <span className="crown shrink-0 text-4xl">🎂</span>}
         </div>
+        <div className="mt-3 flex items-center justify-between gap-2">
+          <RainToggle />
+          {rain && <span className="text-[12px] text-[#3F6489] dark:text-[#A9C5E3]">{D.stops.filter((x) => x.rain).length} תחנות עם חלופה מקורה</span>}
+        </div>
+        {rain && D.rainDay && <div className="pop mt-3"><RainCard r={{ title: 'התוכנית ליום גשום', text: D.rainDay }} /></div>}
         <div className="fade-up mt-4"><DaySummary day={day} /></div>
         {D.birthday && <div className="fade-up mt-3 rounded-2xl bg-gradient-to-l from-wine to-wine-deep px-4 py-3 text-center font-serif text-[16px] font-bold text-gold-light shine-wrap">היום בר בת 30! <L>Tanti auguri</L> 🥂</div>}
         <ol className="relative mt-5 space-y-4 pb-6">
@@ -757,7 +788,8 @@ function Hub({ openDriver }) {
 function Logistics({ openDriver }) {
   const [done, setDone] = useShared('reminders', {});
   const [copied, setCopied] = useState('');
-  const count = REMINDERS.filter((r) => done[r.id]).length;
+  const isOn = (r) => done[r.id] ?? !!r.def;
+  const count = REMINDERS.filter(isOn).length;
   const copy = async (t) => { try { await navigator.clipboard.writeText(t); setCopied(t); setTimeout(() => setCopied(''), 1400); } catch {} };
   return (
     <div className="space-y-4 px-4 pb-8 pt-4">
@@ -795,7 +827,7 @@ function Logistics({ openDriver }) {
         <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-wine/10 dark:bg-white/10"><div className="h-full rounded-full bg-gradient-to-l from-gold to-wine transition-all duration-500" style={{ width: `${(count / REMINDERS.length) * 100}%` }} /></div>
         <ul className="mt-3 space-y-1">
           {REMINDERS.map((r) => {
-            const on = !!done[r.id];
+            const on = isOn(r);
             return (
               <li key={r.id}>
                 <button onClick={() => setDone({ ...done, [r.id]: !on })} className="press flex w-full items-start gap-3 rounded-xl px-1 py-2 text-right">
@@ -812,7 +844,8 @@ function Logistics({ openDriver }) {
         <ul className="mt-2 space-y-2 text-[13.5px] leading-relaxed text-espresso/80 dark:text-cream/80">
           <li>🚕 מהשדה: רק מהתור הרשמי של המוניות הלבנות, תעריף קבוע <L>55 €</L>. מתעלמים ממי שמציע "טקסי" באולם הנוסעים.</li>
           <li>📱 בעיר: <L>FreeNow</L> או <L>Uber</L>, או תחנת מוניות בכיכר. לא עוצרים ביד.</li>
-          <li>📍 המלון במונטי: הקולוסיאום, ונציה, טרווי ומונטי ברגל. לנאבונה, קמפו דה פיורי וטרסטוורה כדאי מונית כשהרגליים עייפות.</li>
+          <li>🚇 מטרו <L>A</L> מתחנת <L>Repubblica</L>, 5 דק' מהמלון. 3 תחנות עד <L>Flaminio</L> (פיאצה דל פופולו).</li>
+          <li>📍 המלון במונטי: טרווי, הקולוסיאום, <L>Barberini</L> ומונטי ברגל. לנאבונה, טרסטוורה והוותיקן מונית.</li>
         </ul>
       </Card>
     </div>
@@ -843,6 +876,7 @@ function App() {
   const [choices, setChoices] = useShared('choices', {});
   const [greeting, setGreeting] = useShared('greeting', { notes: {}, lock: true });
   const [morning, setMorning] = useState(null);
+  const [rain, setRain] = usePersist('rain', false);
   const [tab, setTab] = useState('trip');
   const now = useNow();
   const [day, setDay] = useState(() => { const d = tripDayIndex(Date.now()); return d >= 0 ? d : 0; });
@@ -854,7 +888,7 @@ function App() {
   const jump = (d) => { setDay(d); setTab('trip'); setTimeout(() => document.querySelector('.now-ring')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 400); };
   useEffect(() => { if (tab === 'dor' && profile !== 'dor') setTab('trip'); }, [profile, tab]);
 
-  const ctx = { profile, setProfile, dark, setDark, choices, setChoices, greeting, setGreeting, now };
+  const ctx = { profile, setProfile, dark, setDark, choices, setChoices, greeting, setGreeting, rain, setRain, now };
   // once per trip day per profile: morning summary
   useEffect(() => {
     if (!profile) return;
