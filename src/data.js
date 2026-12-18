@@ -32,7 +32,7 @@ export const CATS = {
 export const DAYS = [
   {
     id: 'd1', short: 'שישי', date: '18.12', day: 18, emoji: '🎄',
-    title: 'נחיתה, יריד כריסמס, שופינג ופסטה',
+    title: 'נחיתה, יריד כריסמס, שופינג וארוחה קלילה',
     stops: [
       { t: '13:30', title: 'נחיתה ברומא', en: 'Fiumicino Airport · FCO', cat: 'flight',
         desc: `טיסת אל על {LY 383} נוחתת. יוצאים מהטרמינל ישר לתור המוניות הלבנות הרשמי.`,
@@ -58,24 +58,21 @@ export const DAYS = [
         how: [{ mode: 'walk', text: `12 דק' הליכה מנאבונה` }],
         maps: 'UNIQLO Roma Via del Corso 197',
         links: [{ label: 'ZARA Palazzo Bocconi', q: 'Zara Via del Corso 189 Roma' }] },
-      { t: '20:45–22:30', title: 'פסטה רומאית ליד נאבונה', en: 'Piazza Navona · Piazza del Fico', cat: 'restaurant',
-        desc: 'נשארים באזור. ערב זורם וקליל, את הארוחה הגדולה שומרים למחר 😉',
-        how: [{ mode: 'walk', text: `12–15 דק' הליכה מויה דל קורסו` }, { mode: 'taxi', text: `חזרה למלון במונית · כ-15 דק'` }],
-        options: { key: 'd1-dinner-pasta', items: [
-          { badge: 'טרטוריה רומאית אמיתית', name: 'Da Tonino', rating: 4.4,
-            eat: `אוכל ביתי רומאי פשוט בלי פוזה: {Cacio e Pepe}, פסטה ברוטב עגבניות וקציצות.`,
-            note: `אין שלט בכניסה, מחפשים את הפינה עם {Vicolo d'Avila}. סגור בראשון, אז היום זה הזמן`, maps: 'Da Tonino Trattoria Bassetti Via del Governo Vecchio 18 Roma' },
-          { badge: 'פסטה ואווירה', name: 'Cantina e Cucina', rating: 4.6, reviews: '16K',
-            eat: `פסטות רומאיות, לזניה ורביולי באווירה כפרית ושמחה.`,
-            note: `פתוח בשישי עד {23:30}, התור בדרך כלל זז מהר`, maps: 'Cantina e Cucina Via del Governo Vecchio 87 Roma' },
-          { badge: 'פסטה בעבודת יד', name: 'Osteria da Fortunata', rating: 4.7,
-            eat: 'מגלגלים את הפסטה מולכם בחלון. פטוצ׳יני טריים ו-{Cacio e Pepe}.',
-            note: `הסניף ב-{Via del Pellegrino}. אם הולכים לפה היום, בראשון לוקחים חלופה לצהריים`, maps: 'Osteria da Fortunata Via del Pellegrino 11 Roma' },
-          { badge: 'הכי קליל', name: 'Cul de Sac', rating: 4.2,
-            eat: 'בר יין ותיק עם מנות רומאיות קטנות, גבינות ו-1,500 יינות.',
-            note: 'צמוד לנאבונה, בלי הזמנה', maps: 'Cul de Sac Piazza Pasquino Roma' },
+      { t: '20:45–22:30', title: 'ארוחת ערב קלילה ליד השופינג', en: 'Piazza di Pietra · Trevi', cat: 'restaurant',
+        desc: 'ערב זורם עם אווירה, יין וצחוקים. את הארוחה הגדולה שומרים למחר 😉',
+        how: [{ mode: 'walk', text: `3–7 דק' הליכה מ-{UNIQLO}` }, { mode: 'walk', text: `חזרה למלון: כ-15 דק' הליכה` }],
+        options: { key: 'd1-dinner-corso', items: [
+          { badge: 'מול מקדש אדריאנוס', name: "Osteria dell'Ingegno", rating: 4.3,
+            eat: 'ביסטרו תוסס וחמים, פסטות איטלקיות עם טוויסט וטירמיסו מעולה.',
+            note: `בכיכר {Piazza di Pietra}, 3 דק' מ-{UNIQLO}. אפשר להמשיך לדרינק ב-{Salotto 42} ממול`, maps: "Osteria dell'Ingegno Piazza di Pietra Roma" },
+          { badge: 'אוסטריה טוסקנית חמימה', name: 'Il Chianti', rating: 4.3,
+            eat: 'אוסטריה טוסקנית עם יין טוב, פסטה ביתית ואווירה של טרטוריה.',
+            note: `שני רחובות מטרווי, פתוח עד מאוחר. 7 דק' מ-{UNIQLO}`, maps: 'Il Chianti Vineria Via del Lavatore 81 Roma' },
+          { badge: 'ביסטרו עם וייב', name: 'Baccano', rating: 4.4,
+            eat: 'ביסטרו בסגנון פריז וניו יורק, עם מהפסטות הטובות ברומא וקוקטיילים.',
+            note: `קצת יותר יקר. ב-{Via delle Muratte}, 4 דק' מ-{UNIQLO}`, maps: 'Baccano Via delle Muratte 23 Roma' },
         ] },
-        rain: { title: 'נשארים מתחת לגג', text: `הכל פה במרחק הליכה קצר, אז אין צורך במונית. כל האופציות עם ישיבה בפנים.` } },
+        rain: { title: 'נשארים מתחת לגג', text: 'הכל ממש קרוב ויש ישיבה בפנים בכל האופציות. אם יורד חזק, חוזרים למלון במונית.' } },
     ],
   },
   {
@@ -250,8 +247,8 @@ export const BAR_LINES = [
 ];
 
 export const DAILY = [
-  { greet: '{Benvenuti a Roma!} 🎄', intro: 'נוחתים, מתמקמים, יוצאים לאורות של נאבונה, שופינג בויה דל קורסו וערב פסטה רגוע.',
-    highlights: ['🎄 יריד הכריסמס בנאבונה', '🍰 טירמיסו #1 ב-{Two Sizes} (היום, כי בשני סגור)', '🍝 פסטה רומאית ליד נאבונה', '🛍️ {UNIQLO} ו-{ZARA} בויה דל קורסו'],
+  { greet: '{Benvenuti a Roma!} 🎄', intro: 'נוחתים, מתמקמים, יוצאים לאורות של נאבונה, שופינג בויה דל קורסו וארוחה קלילה ליד טרווי.',
+    highlights: ['🎄 יריד הכריסמס בנאבונה', '🍰 טירמיסו #1 ב-{Two Sizes} (היום, כי בשני סגור)', '🍝 ארוחה קלילה ליד טרווי', '🛍️ {UNIQLO} ו-{ZARA} בויה דל קורסו'],
     remember: ['{UNIQLO} נסגר ב-{20:30}', 'מהשדה רק מונית לבנה רשמית ({55 €})'] },
   { greet: '{Buon compleanno, Bar!} 🎂', intro: 'היום הגדול: טרווי ואספרסו בבוקר, שופינג מתחת לאורות, וערב של כמהין ויין ב-{Osteria Barberini}.',
     highlights: ['☕ {Gran Caffè} בסנט אוסטקיו', '🛍️ {Via dei Condotti} ו-{Galleria Alberto Sordi}', '🎂 ארוחת ה-30 ב-{Osteria Barberini} ({20:30})', '🥂 {Drink Kong}'],
