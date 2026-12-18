@@ -594,7 +594,7 @@ function Letter({ title, text, day, onClose }) {
           <p className="mt-1 text-[13px] text-[#9C7A1E]">חוגגים 30 ברומא · יום {NOTE_LABELS[day]}</p>
         </div>
         <p className="mt-5 whitespace-pre-wrap text-[16.5px] leading-[1.85]">{text}</p>
-        <p className="mt-6 text-left font-hand text-[30px] font-bold text-[#8B1E24]">שלך, דור ❤️</p>
+        <p className="mt-6 text-left font-hand text-[30px] font-bold text-[#8B1E24]">אוהב, דור 💛</p>
         <button onClick={onClose} className="press mt-5 w-full rounded-full border-2 border-[#8B1E24] py-2.5 font-bold text-[#8B1E24]">סגירה</button>
       </div>
     </div>
